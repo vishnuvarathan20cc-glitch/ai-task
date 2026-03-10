@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Task Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#1e1e2f;
+color:white;
+margin:0;
+}
+
+header{
+background:#4a6cf7;
+padding:20px;
+text-align:center;
+font-size:24px;
+}
+
+.container{
+width:80%;
+margin:auto;
+margin-top:30px;
+}
+
+.task-box{
+background:#2b2b40;
+padding:20px;
+border-radius:10px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+button{
+background:#4a6cf7;
+border:none;
+padding:10px 15px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+width:70%;
+border-radius:5px;
+border:none;
+}
+
+.progress{
+background:#444;
+height:20px;
+border-radius:10px;
+margin-top:20px;
+}
+
+.progress-bar{
+background:#4a6cf7;
+height:20px;
+width:0%;
+border-radius:10px;
+text-align:center;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+AI Smart Task Manager Dashboard
+</header>
+
+<div class="container">
+
+<h2>Add New Task</h2>
+
+<input type="text" id="taskInput" placeholder="Enter task">
+<button onclick="addTask()">Add Task</button>
+
+<h2>Task List</h2>
+
+<div id="taskList"></div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar">0%</div>
+</div>
+
+</div>
+
+<script>
+
+let tasks=0;
+let completed=0;
+
+function addTask(){
+
+let input=document.getElementById("taskInput").value;
+
+if(input===""){
+alert("Enter a task");
+return;
+}
+
+tasks++;
+
+let taskBox=document.createElement("div");
+taskBox.className="task-box";
+
+let taskText=document.createElement("span");
+taskText.innerText=input;
+
+let doneBtn=document.createElement("button");
+doneBtn.innerText="Complete";
+
+doneBtn.onclick=function(){
+completed++;
+taskBox.style.textDecoration="line-through";
+updateProgress();
+}
+
+taskBox.appendChild(taskText);
+taskBox.appendChild(doneBtn);
+
+document.getElementById("taskList").appendChild(taskBox);
+
+document.getElementById("taskInput").value="";
+
+updateProgress();
+}
+
+function updateProgress(){
+
+let percent=Math.round((completed/tasks)*100);
+
+if(isNaN(percent)) percent=0;
+
+let bar=document.getElementById("progressBar");
+bar.style.width=percent+"%";
+bar.innerText=percent+"%";
+
+}
+
+</script>
+
+</body>
+</html>
